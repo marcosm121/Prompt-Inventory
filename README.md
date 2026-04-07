@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prompt Inventory
 
-## Getting Started
+Servidor de prompts para aplicaciones en producción. Permite centralizar y editar prompts en markdown sin necesidad de redeploy.
 
-First, run the development server:
+## El problema que resuelve
+
+Cuando una app en producción tiene prompts hardcodeados, cualquier cambio requiere modificar el código y volver a deployar. Prompt Inventory desacopla los prompts de la app: el servidor los sirve vía HTTP y la app los consume en runtime. Cambiar un prompt es tan simple como editarlo en la UI.
+
+## Cómo funciona
+
+- **UI admin** (`/`) — interfaz para crear, editar y eliminar prompts
+- **API pública** (`GET /api/prompts/:slug`) — endpoint que devuelve el contenido del prompt en texto plano (markdown), protegido por API key
+
+Las apps en producción consumen el endpoint así:
+
+```ts
+const res = await fetch(`${process.env.PROMPT_SERVER_URL}/api/prompts/mi-prompt`, {
+  headers: { 'x-api-key': process.env.PROMPT_API_KEY },
+})
+const prompt = await res.text()
+```
+
+## Setup
+
+### Requisitos
+
+- Node.js 18+
+- MongoDB (local o en la nube)
+
+### Instalación
+
+```bash
+git clone https://github.com/marcosm121/Prompt-Inventory.git
+cd Prompt-Inventory
+npm install
+```
+
+### Variables de entorno
+
+Crear `.env.local` en la raíz del proyecto:
+
+```
+MONGODB_URI=mongodb://localhost:27017/prompt-inventory
+API_KEY=tu-api-key-secreta
+```
+
+- `MONGODB_URI` — URI de conexión a MongoDB
+- `API_KEY` — clave que deben incluir las apps consumidoras en el header `x-api-key`
+
+### Correr en desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+Los tests usan `mongodb-memory-server`, no requieren MongoDB real.
 
-To learn more about Next.js, take a look at the following resources:
+## API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### `GET /api/prompts/:slug`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Devuelve el contenido markdown del prompt.
 
-## Deploy on Vercel
+**Header requerido:** `x-api-key: <API_KEY>`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Respuesta | Descripción |
+|-----------|-------------|
+| `200 text/plain` | Contenido del prompt |
+| `401` | API key ausente o incorrecta |
+| `404` | Slug no encontrado |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Nota:** El slug es el identificador único del prompt y no puede modificarse después de creado. Las apps en producción dependen de él como URL estable.
