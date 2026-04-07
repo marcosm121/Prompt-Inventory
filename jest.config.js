@@ -4,6 +4,9 @@ const createJestConfig = nextJest({ dir: './' })
 
 const config = {
   testEnvironment: 'node',
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/$1',
+  },
 }
 
 module.exports = createJestConfig(config)
