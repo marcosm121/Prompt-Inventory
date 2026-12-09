@@ -1,20 +1,20 @@
 # Prompt Inventory
 
-Servidor de prompts para aplicaciones en producción. Permite centralizar y editar prompts en markdown sin necesidad de redeploy.
+Prompt server for production applications. Centralizes and lets you edit markdown prompts without redeploying.
 
-## El problema que resuelve
+## The Problem It Solves
 
-Cuando una app en producción tiene prompts hardcodeados, cualquier cambio requiere modificar el código y volver a deployar. Prompt Inventory desacopla los prompts de la app: el servidor los sirve vía HTTP y la app los consume en runtime. Cambiar un prompt es tan simple como editarlo en la UI.
+When a production app has hardcoded prompts, any change requires modifying code and redeploying. Prompt Inventory decouples prompts from the app: the server serves them over HTTP and the app consumes them at runtime. Updating a prompt is as simple as editing it in the UI.
 
-## Cómo funciona
+## How It Works
 
-- **UI admin** (`/`) — interfaz para crear, editar y eliminar prompts
-- **API pública** (`GET /api/prompts/:slug`) — endpoint que devuelve el contenido del prompt en texto plano (markdown), protegido por API key
+- **Admin UI** (`/`) — interface to create, edit, and delete prompts
+- **Public API** (`GET /api/prompts/:slug`) — endpoint returning the prompt content as plain text (markdown), protected by an API key
 
-Las apps en producción consumen el endpoint así:
+Production apps consume the endpoint like this:
 
 ```ts
-const res = await fetch(`${process.env.PROMPT_SERVER_URL}/api/prompts/mi-prompt`, {
+const res = await fetch(`${process.env.PROMPT_SERVER_URL}/api/prompts/my-prompt`, {
   headers: { 'x-api-key': process.env.PROMPT_API_KEY },
 })
 const prompt = await res.text()
@@ -22,12 +22,12 @@ const prompt = await res.text()
 
 ## Setup
 
-### Requisitos
+### Requirements
 
 - Node.js 18+
-- MongoDB (local o en la nube)
+- MongoDB (local or cloud)
 
-### Instalación
+### Installation
 
 ```bash
 git clone https://github.com/marcosm121/Prompt-Inventory.git
@@ -35,25 +35,25 @@ cd Prompt-Inventory
 npm install
 ```
 
-### Variables de entorno
+### Environment Variables
 
-Crear `.env.local` en la raíz del proyecto:
+Create `.env.local` in the project root:
 
 ```
 MONGODB_URI=mongodb://localhost:27017/prompt-inventory
-API_KEY=tu-api-key-secreta
+API_KEY=your-secret-api-key
 ```
 
-- `MONGODB_URI` — URI de conexión a MongoDB
-- `API_KEY` — clave que deben incluir las apps consumidoras en el header `x-api-key`
+- `MONGODB_URI` — MongoDB connection URI
+- `API_KEY` — key that consuming apps must include in the `x-api-key` header
 
-### Correr en desarrollo
+### Run in Development
 
 ```bash
 npm run dev
 ```
 
-Abrir [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
 ### Tests
 
@@ -61,20 +61,20 @@ Abrir [http://localhost:3000](http://localhost:3000).
 npm test
 ```
 
-Los tests usan `mongodb-memory-server`, no requieren MongoDB real.
+Tests use `mongodb-memory-server` and do not require a live MongoDB instance.
 
 ## API
 
 ### `GET /api/prompts/:slug`
 
-Devuelve el contenido markdown del prompt.
+Returns the markdown content of the prompt.
 
-**Header requerido:** `x-api-key: <API_KEY>`
+**Required header:** `x-api-key: <API_KEY>`
 
-| Respuesta | Descripción |
-|-----------|-------------|
-| `200 text/plain` | Contenido del prompt |
-| `401` | API key ausente o incorrecta |
-| `404` | Slug no encontrado |
+| Response | Description |
+|----------|-------------|
+| `200 text/plain` | Prompt content |
+| `401` | Missing or invalid API key |
+| `404` | Slug not found |
 
-**Nota:** El slug es el identificador único del prompt y no puede modificarse después de creado. Las apps en producción dependen de él como URL estable.
+**Note:** The slug is the unique identifier of the prompt and cannot be modified after creation. Production apps rely on it as a stable URL.
