@@ -2,7 +2,11 @@
 
 Prompt server for production applications. Centralizes and lets you edit markdown prompts without redeploying.
 
+**Live demo:** [https://prompt-inventory.onrender.com](https://prompt-inventory.onrender.com/)
+
 ![Prompt Inventory - Admin UI](docs/screenshot.png)
+
+![Prompt Inventory - Prompt Editor](docs/editor-screenshot.png)
 
 ## The Problem It Solves
 

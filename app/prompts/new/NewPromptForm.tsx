@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { slugify } from '@/lib/slugify'
 import { createPrompt } from '@/lib/actions'
+import UsageBox from '@/app/components/UsageBox'
+import MarkdownEditor from '@/app/components/MarkdownEditor'
 
 export default function NewPromptForm() {
   const [name, setName] = useState('')
@@ -25,7 +27,7 @@ export default function NewPromptForm() {
           onChange={handleNameChange}
           required
           placeholder="e.g. Onboarding Email"
-          className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
+          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
         />
       </div>
       <div>
@@ -38,21 +40,17 @@ export default function NewPromptForm() {
           onChange={(e) => { setSlug(e.target.value); setSlugEdited(true) }}
           required
           placeholder="e.g. onboarding-email"
-          className="w-full border border-gray-300 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-black"
+          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-black"
         />
       </div>
-      <div>
-        <label className="block text-sm font-medium mb-1">Content (Markdown)</label>
-        <textarea
-          name="content"
-          rows={18}
-          required
-          className="w-full border border-gray-300 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-black"
-        />
-      </div>
+
+      {slug && <UsageBox slug={slug} />}
+
+      <MarkdownEditor />
+
       <button
         type="submit"
-        className="bg-black text-white px-5 py-2 rounded text-sm hover:bg-gray-800"
+        className="bg-black text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors"
       >
         Save Prompt
       </button>

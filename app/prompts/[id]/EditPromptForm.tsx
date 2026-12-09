@@ -1,6 +1,8 @@
 'use client'
 
 import { updatePrompt, deletePrompt } from '@/lib/actions'
+import UsageBox from '@/app/components/UsageBox'
+import MarkdownEditor from '@/app/components/MarkdownEditor'
 
 interface Props {
   id: string
@@ -15,6 +17,8 @@ export default function EditPromptForm({ id, name, slug, content }: Props) {
 
   return (
     <div className="space-y-8">
+      <UsageBox slug={slug} />
+
       <form action={updateWithId} className="space-y-5">
         <div>
           <label className="block text-sm font-medium mb-1">Name</label>
@@ -22,7 +26,7 @@ export default function EditPromptForm({ id, name, slug, content }: Props) {
             name="name"
             defaultValue={name}
             required
-            className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
+            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
           />
         </div>
         <div>
@@ -32,22 +36,15 @@ export default function EditPromptForm({ id, name, slug, content }: Props) {
           <input
             value={slug}
             readOnly
-            className="w-full border border-gray-200 rounded px-3 py-2 text-sm font-mono bg-gray-50 text-gray-500 cursor-not-allowed"
+            className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm font-mono bg-gray-50 text-gray-500 cursor-not-allowed"
           />
         </div>
-        <div>
-          <label className="block text-sm font-medium mb-1">Content (Markdown)</label>
-          <textarea
-            name="content"
-            defaultValue={content}
-            rows={18}
-            required
-            className="w-full border border-gray-300 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-black"
-          />
-        </div>
+
+        <MarkdownEditor defaultValue={content} />
+
         <button
           type="submit"
-          className="bg-black text-white px-5 py-2 rounded text-sm hover:bg-gray-800"
+          className="bg-black text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors"
         >
           Save Changes
         </button>
@@ -62,7 +59,7 @@ export default function EditPromptForm({ id, name, slug, content }: Props) {
                 e.preventDefault()
               }
             }}
-            className="bg-red-600 text-white px-5 py-2 rounded text-sm hover:bg-red-700"
+            className="bg-red-600 text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-red-700 transition-colors"
           >
             Delete Prompt
           </button>

@@ -13,7 +13,7 @@ export async function createPrompt(formData: FormData) {
   await connectDB()
   await Prompt.create({ name, slug, content })
   revalidatePath('/')
-  redirect('/')
+  redirect('/?status=created')
 }
 
 export async function updatePrompt(id: string, formData: FormData) {
@@ -23,12 +23,12 @@ export async function updatePrompt(id: string, formData: FormData) {
   await connectDB()
   await Prompt.findByIdAndUpdate(id, { name, content })
   revalidatePath('/')
-  redirect('/')
+  redirect('/?status=updated')
 }
 
 export async function deletePrompt(id: string) {
   await connectDB()
   await Prompt.findByIdAndDelete(id)
   revalidatePath('/')
-  redirect('/')
+  redirect('/?status=deleted')
 }
