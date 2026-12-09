@@ -2,6 +2,8 @@
 
 Prompt server for production applications. Centralizes and lets you edit markdown prompts without redeploying.
 
+![Prompt Inventory - Admin UI](docs/screenshot.png)
+
 ## The Problem It Solves
 
 When a production app has hardcoded prompts, any change requires modifying code and redeploying. Prompt Inventory decouples prompts from the app: the server serves them over HTTP and the app consumes them at runtime. Updating a prompt is as simple as editing it in the UI.
