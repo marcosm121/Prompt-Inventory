@@ -19,7 +19,7 @@ export default async function HomePage() {
   }))
 
   return (
-    <main className="max-w-4xl mx-auto p-8">
+    <main className="max-w-5xl mx-auto p-6 sm:p-8">
       <div className="flex flex-wrap justify-between items-start gap-4 mb-8">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Prompt Inventory</h1>

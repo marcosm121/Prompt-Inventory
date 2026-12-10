@@ -22,18 +22,18 @@ export default function EndpointBadge({ slug }: Props) {
   }
 
   return (
-    <div className="inline-flex items-center gap-1.5 max-w-full">
-      <span className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 font-mono text-xs text-gray-700">
-        <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+    <div className="flex items-center gap-1.5 min-w-0 max-w-full">
+      <span className="inline-flex items-center gap-1.5 min-w-0 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 font-mono text-xs text-gray-700">
+        <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
           GET
         </span>
-        <span className="truncate">{path}</span>
+        <span className="truncate" title={path}>{path}</span>
       </span>
       <button
         type="button"
         onClick={handleCopy}
         title="Copy full endpoint URL"
-        className="rounded border border-gray-200 px-2 py-1 text-xs text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 transition-colors"
+        className="shrink-0 rounded border border-gray-200 px-2 py-1 text-xs text-gray-500 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 transition-colors"
       >
         {copied ? 'Copied' : 'Copy'}
       </button>

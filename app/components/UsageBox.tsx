@@ -59,7 +59,7 @@ export default function UsageBox({ slug }: Props) {
         </div>
       </div>
 
-      <pre className="overflow-x-auto rounded-md bg-gray-900 px-3 py-2.5 font-mono text-xs text-gray-100">
+      <pre className="whitespace-pre-wrap break-all rounded-md bg-gray-900 px-3 py-2.5 font-mono text-xs text-gray-100">
         <code>{curlCmd}</code>
       </pre>
       <p className="text-xs text-gray-500">

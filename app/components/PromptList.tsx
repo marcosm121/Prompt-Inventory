@@ -99,14 +99,14 @@ export default function PromptList({ prompts }: Props) {
               No prompts matching &ldquo;{query}&rdquo;.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-gray-200">
-              <table className="w-full text-left border-collapse text-sm">
+            <div className="rounded-lg border border-gray-200 overflow-hidden">
+              <table className="w-full table-fixed text-left border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-gray-200 bg-gray-50/80 text-xs uppercase tracking-wide text-gray-500">
-                    <th className="py-2.5 px-4 font-medium">Prompt</th>
-                    <th className="py-2.5 px-4 font-medium">Endpoint</th>
-                    <th className="py-2.5 px-4 font-medium">Updated</th>
-                    <th className="py-2.5 px-4"></th>
+                    <th className="w-[34%] py-2.5 px-4 font-medium">Prompt</th>
+                    <th className="w-[46%] py-2.5 px-4 font-medium">Endpoint</th>
+                    <th className="w-[12%] py-2.5 px-4 font-medium">Updated</th>
+                    <th className="w-[8%] py-2.5 px-4"></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -114,10 +114,10 @@ export default function PromptList({ prompts }: Props) {
                     const snippet = firstLineSnippet(p.content)
                     return (
                       <tr key={p.id} className="hover:bg-gray-50/70 transition-colors">
-                        <td className="py-3.5 px-4 max-w-xs">
+                        <td className="py-3.5 px-4">
                           <Link
                             href={`/prompts/${p.id}`}
-                            className="font-medium text-gray-900 hover:underline"
+                            className="block truncate font-medium text-gray-900 hover:underline"
                           >
                             {p.name}
                           </Link>
